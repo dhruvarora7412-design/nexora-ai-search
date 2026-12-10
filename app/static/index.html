@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9fc">
+<title>Nexora — AI Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--ink:#17233b;--muted:#6e7890;--line:#e5eaf2;--blue:#3568e8;--blue2:#eaf0ff;--green:#168454;--shadow:0 14px 42px #20345b0c}
+[data-theme="dark"]{--bg:#101624;--surface:#182235;--ink:#eef3ff;--muted:#a0abc0;--line:#2b3850;--blue:#80a2ff;--blue2:#243454;--green:#60c99b;--shadow:0 14px 42px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;transition:background .2s,color .2s}
+header{height:70px;padding:0 max(22px,5vw);display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font:800 23px Manrope,sans-serif;letter-spacing:-1.2px}.brand b{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 11px;cursor:pointer}
+main{max-width:940px;margin:0 auto;padding:72px 22px 90px}
+.hero{text-align:center}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue)}
+h1{font:800 clamp(36px,6vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-2.6px;margin:14px 0 12px}
+.subtitle{color:var(--muted);font-size:15px}
+.search-wrap{max-width:760px;margin:30px auto 16px;padding:8px;display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:15px "DM Sans";padding:0 13px}
+.search-wrap button{border:0;background:var(--blue);color:white;font-weight:700;border-radius:11px;padding:14px 23px;cursor:pointer}
+.search-wrap button:disabled{opacity:.6;cursor:wait}
+.voice{border:0;background:transparent;color:var(--muted);padding:0 10px;cursor:pointer;font-size:18px}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:30px;padding:8px 16px;font:600 12px "DM Sans";cursor:pointer}
+.tab.active{background:var(--blue2);border-color:transparent;color:var(--blue)}
+.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px auto 0}
+.suggestion{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+#status{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 20px}
+#results{max-width:760px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+.ai-kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+.card h2{font:700 17px Manrope;margin:8px 0 13px}
+.ai-answer{white-space:pre-wrap;font-size:14px;line-height:1.75;color:var(--ink)}
+.ai-meta{font-size:11px;color:var(--muted);margin-top:12px}
+.result{padding:17px 0;border-bottom:1px solid var(--line)}.result:last-child{border:0}
+.result a{font:700 16px Manrope;color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.result a:hover{text-decoration:underline}
+.result-url{font-size:11px;color:var(--green);margin:6px 0;overflow-wrap:anywhere}
+.result-snippet{font-size:13px;line-height:1.65;color:var(--muted)}
+.result-engine{font-size:10px;color:var(--muted);margin-top:7px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:600px){header{height:62px;padding:0 17px}.header-right span{display:none}main{padding:55px 16px 70px}h1{letter-spacing:-1.8px}.search-wrap{gap:2px}.search-wrap button{padding:12px 15px}.search-wrap input{font-size:13px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">nexora<b>.</b></div>
+  <div class="header-right"><span>AI-powered search</span><button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">A clearer way to explore</div>
+  <h1>Search the web.<br>Get the bigger picture.</h1>
+  <div class="subtitle">Explore web results and get AI-assisted summaries with sources.</div>
+  <div class="search-wrap">
+    <input id="query" placeholder="Ask a question or enter keywords…" autocomplete="off" aria-label="Search query">
+    <button class="voice" id="voiceBtn" title="Voice search" aria-label="Voice search">⌁</button>
+    <button id="searchBtn">Search</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-category="general">All</button>
+    <button class="tab" data-category="images">Images</button>
+    <button class="tab" data-category="news">News</button>
+    <button class="tab" data-category="videos">Videos</button>
+  </div>
+  <div class="suggestions">
+    <button class="suggestion">Latest technology trends</button>
+    <button class="suggestion">How does artificial intelligence work?</button>
+    <button class="suggestion">Best ways to learn coding</button>
+  </div>
+</section>
+<div id="status">Enter a question to begin your search.</div>
+<section id="results" aria-live="polite"></section>
+</main>
+<footer>Nexora is an independent search project. Always verify important information with original sources.</footer>
+<script>
+let category="general";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ tab.classList.add("active");category=tab.dataset.category;
+}));
+document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{$("query").value=btn.textContent;runSearch()}));
+$("searchBtn").addEventListener("click",runSearch);
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+$("themeBtn").addEventListener("click",()=>{
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+});
+$("voiceBtn").addEventListener("click",()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("status").textContent="Voice search is not supported in this browser. Try Chrome.";return;}
+ const rec=new SR();rec.lang="en-IN";rec.onresult=e=>{$("query").value=e.results[0][0].transcript;runSearch()};rec.start();
+});
+async function runSearch(){
+ const q=$("query").value.trim();if(!q)return;
+ $("searchBtn").disabled=true;$("status").textContent="Searching the web…";$("results").innerHTML="";
+ try{
+  const res=await fetch(`/api/search?q=${encodeURIComponent(q)}&category=${category}`);
+  const data=await res.json();
+  if(data.error)throw new Error(data.error);
+  $("status").textContent=`${data.count} results found`;
+  if(category==="general"&&data.results.length){
+   $("results").innerHTML='<div class="card"><div class="ai-kicker">Nexora AI overview</div><h2>Here is what the web says</h2><div id="aiAnswer" class="ai-answer">Generating a summary from the search snippets…</div><div id="aiMeta" class="ai-meta">Checking local AI service…</div></div>';
+   fetch("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,results:data.results})})
+    .then(r=>r.json()).then(a=>{if($("aiAnswer"))$("aiAnswer").textContent=a.answer;if($("aiMeta"))$("aiMeta").textContent=a.available?`Generated locally with ${a.model}. Verify claims using the original sources below.`:"AI model is not connected. Web results are shown below."})
+    .catch(()=>{if($("aiAnswer"))$("aiAnswer").textContent="AI summary could not be generated.";});
+  }
+  if(!data.results.length){$("results").innerHTML='<div class="card empty">No results returned. Try another query or check your search service.</div>';return;}
+  const list=document.createElement("div");list.className="card";
+  data.results.forEach(item=>{
+   const row=document.createElement("article");row.className="result";
+   const url=esc(item.url);
+   row.innerHTML=`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a><div class="result-url">${url}</div><div class="result-snippet">${esc(item.content)}</div><div class="result-engine">${esc(item.engine||"Web result")}${item.publishedDate?" · "+esc(item.publishedDate):""}</div>`;
+   list.appendChild(row);
+  });
+  $("results").appendChild(list);
+ }catch(err){$("status").textContent="Search could not be completed";$("results").innerHTML=`<div class="card empty">${esc(err.message)}</div>`}
+ finally{$("searchBtn").disabled=false}
+}
+</script>
+</body>
+</html>
